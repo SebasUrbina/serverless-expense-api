@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Web: the eye in the page header hides amounts across screens, including the annual review. The browser remembers the setting. Focusing an amount field reveals it for editing.
+- Web: save a movement as a favorite from its edit dialog. Home shows shortcuts for this user on this device. Each opens a copy for today to review before saving.
+- Web: “Tu año en Seva” in Analytics shows spending, the highest spending month and net income for the selected year, through the current month for the year in progress.
+
 ## [0.4.0] - 2026-11-06
 
 ### Added

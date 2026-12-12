@@ -1,8 +1,9 @@
 'use client';
 
-import React, { ReactNode } from 'react';
+import React, { type ReactNode } from 'react';
 import Link from 'next/link';
-import { Settings } from 'lucide-react';
+import { usePrivacy } from '@/hooks/useMoney';
+import { Eye, EyeOff, Settings } from 'lucide-react';
 import { PageTitle, PageSubtitle } from './Text';
 
 type PrimaryAction = {
@@ -42,6 +43,7 @@ export function PageHeader({
   narrow = false,
   className = '',
 }: PageHeaderProps) {
+  const { hidden, toggle } = usePrivacy();
   return (
     <div className={`px-4 pt-5 pb-4 sm:px-6 sm:pt-6 ${className}`}>
       <div
@@ -60,6 +62,15 @@ export function PageHeader({
           </div>
 
           <div className="flex shrink-0 items-center gap-2 sm:w-auto sm:justify-end">
+            <button
+              type="button"
+              aria-label={hidden ? 'Mostrar montos' : 'Ocultar montos'}
+              aria-pressed={hidden}
+              onClick={toggle}
+              className="focus-ring text-secondary hover:bg-card-hover flex h-10 w-9 items-center justify-center rounded-xl"
+            >
+              {hidden ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
             {monthSelector}
 
             {showMobileSettings && (

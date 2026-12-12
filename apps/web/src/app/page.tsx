@@ -1,4 +1,5 @@
 'use client';
+import { Favorites } from '@/components/Favorites';
 
 import { useState } from 'react';
 import { format, parseISO, subMonths } from 'date-fns';
@@ -13,7 +14,7 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { PageTitle, PageSubtitle } from '@/components/ui/Text';
 import { LoadingState } from '@/components/ui/LoadingSpinner';
 import { Card, CardHeader, CardNotice, CardStat } from '@/components/ui/Card';
-import { formatCurrency, formatMoney } from '@/lib/utils';
+import { useMoney } from '@/hooks/useMoney';
 import { useTransactionModal } from '@/store/useTransactionModal';
 import {
   useDeletedTotals,
@@ -24,6 +25,7 @@ import { useAuth } from '@/lib/AuthProvider';
 const RECENT_COUNT = 8;
 
 export default function Home() {
+  const { formatCurrency, formatMoney } = useMoney();
   const { session } = useAuth();
   const [filterMonth, setFilterMonth] = useState(format(new Date(), 'yyyy-MM'));
   const {
@@ -159,6 +161,7 @@ export default function Home() {
                   </dl>
                 </Card>
 
+                <Favorites />
                 <UpcomingPayments key={filterMonth} month={filterMonth} />
 
                 <CategoryBreakdownCard

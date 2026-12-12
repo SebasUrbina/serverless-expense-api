@@ -14,7 +14,7 @@ import { useState, useEffect, Suspense, useMemo, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTransactionModal } from '@/store/useTransactionModal';
 import { usePendingDeleteIds } from '@/store/usePendingDeletes';
-import { formatCurrency } from '@/lib/utils';
+import { useMoney } from '@/hooks/useMoney';
 import type { Transaction } from '@/types/api';
 import { transactionListOptions } from '@/lib/transactionList';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -69,6 +69,7 @@ function groupTransactionsByDate(
 }
 
 function TransactionsContent() {
+  const { formatCurrency } = useMoney();
   const searchParams = useSearchParams();
   const initialMonth = searchParams.get('month') || '';
   const initialCategory = searchParams.get('category_id')

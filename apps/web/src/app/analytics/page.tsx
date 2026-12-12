@@ -1,4 +1,5 @@
 'use client';
+import { YearReview } from '@/components/YearReview';
 
 import { useQuery } from '@tanstack/react-query';
 import api from '@/lib/api';
@@ -20,7 +21,7 @@ import { useRouter } from 'next/navigation';
 import { MonthSelector } from '@/components/MonthSelector';
 import { CategoryBreakdownCard } from '@/components/CategoryBreakdownCard';
 import { CategoryDeviationsCard } from '@/components/CategoryDeviationsCard';
-import { formatCompactValue, formatMoney } from '@/lib/utils';
+import { useMoney } from '@/hooks/useMoney';
 import {
   categoryDeviations,
   compareWithNormal,
@@ -47,6 +48,7 @@ type TooltipProps = {
 };
 
 function ChartTooltip({ active, payload, label }: TooltipProps) {
+  const { formatMoney } = useMoney();
   if (!active || !payload?.length) return null;
   return (
     <div className="bg-card border-border shadow-elevated min-w-[150px] rounded-xl border px-3 py-2.5">
@@ -134,6 +136,7 @@ function headline({
 }
 
 export default function AnalyticsPage() {
+  const { formatCompactValue, formatMoney } = useMoney();
   const router = useRouter();
   const { openModal } = useTransactionModal();
   const [filterMonth, setFilterMonth] = useState(format(new Date(), 'yyyy-MM'));
@@ -375,6 +378,11 @@ export default function AnalyticsPage() {
               </>
             )}
           </Card>
+          <YearReview
+            key={filterMonth}
+            year={filterMonth.slice(0, 4)}
+            currentMonth={currentMonth}
+          />
 
           <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-5">
             <div className="min-w-0 lg:col-span-3">

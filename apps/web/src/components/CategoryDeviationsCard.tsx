@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { formatMoney } from '@/lib/utils';
+import { useMoney } from '@/hooks/useMoney';
 import type { CategoryDeviation } from '@/lib/analytics';
 import { useCategoryColors } from '@/hooks/useCategoryColors';
 import { useCategoryDetail } from '@/store/useCategoryDetail';
@@ -20,6 +20,7 @@ export function CategoryDeviationsCard({
   inProgress: boolean;
   monthsCompared: number;
 }) {
+  const { formatMoney } = useMoney();
   const [showAll, setShowAll] = useState(false);
   const categoryColors = useCategoryColors();
   const openDetail = useCategoryDetail((s) => s.open);

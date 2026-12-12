@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { ConfirmDeleteModal } from './ConfirmDeleteModal';
 import type { Account } from '@/types/api';
-import { formatMoney } from '@/lib/utils';
+import { useMoney, usePrivateInput } from '@/hooks/useMoney';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import {
   FieldLabel,
@@ -50,6 +50,7 @@ function AccountFields({
   onChange: (draft: Draft) => void;
   balanceLabel: string;
 }) {
+  const privacy = usePrivateInput();
   const id = useId();
   return (
     <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_180px_150px]">
@@ -86,7 +87,8 @@ function AccountFields({
         <input
           id={`${id}-balance`}
           inputMode="numeric"
-          value={draft.balance}
+          {...privacy.events}
+          value={privacy.masked && draft.balance ? '••••' : draft.balance}
           onChange={(e) =>
             onChange({
               ...draft,
@@ -104,6 +106,7 @@ function AccountFields({
 const emptyDraft: Draft = { name: '', type: 'checking', balance: '' };
 
 export function AccountManager() {
+  const { formatMoney } = useMoney();
   const { data, isLoading } = useAccounts();
   const createMutation = useCreateAccount();
   const deleteMutation = useDeleteAccount();

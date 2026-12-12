@@ -15,7 +15,7 @@ import {
   ledgerEffect,
   type LedgerEffect,
 } from '@/lib/groupLedger';
-import { formatCurrency } from '@/lib/utils';
+import { useMoney } from '@/hooks/useMoney';
 import {
   GROUP_STALE_TIME,
   useDeleteSettlement,
@@ -34,8 +34,6 @@ import type {
   SharedGroup,
   Transaction,
 } from '@/types/api';
-
-const money = (n: number) => `$${formatCurrency(Math.round(Math.abs(n)))}`;
 
 function dayLabel(date: string) {
   const d = parseISO(date);
@@ -68,6 +66,7 @@ type LedgerItem =
   | { kind: 'payment'; date: string; payment: GroupSettlement };
 
 function Effect({ effect }: { effect: LedgerEffect }) {
+  const { absoluteMoney: money } = useMoney();
   return (
     <span className="text-right tabular-nums">
       <span className="text-muted block text-[11px]">
@@ -105,6 +104,7 @@ export function GroupLedger({
   month: string;
   userId?: string;
 }) {
+  const { absoluteMoney: money } = useMoney();
   const { openModal } = useTransactionModal();
   const {
     data,
@@ -408,6 +408,7 @@ export function GroupBalancesPanel({
   userId?: string;
   monthName: string;
 }) {
+  const { absoluteMoney: money } = useMoney();
   if (!balance) return null;
 
   const max = Math.max(...balance.members.map((m) => Math.abs(m.net)), 1);
@@ -514,6 +515,7 @@ export function GroupMembersPanel({
   userId?: string;
   balance?: GroupBalance;
 }) {
+  const { absoluteMoney: money, formatCurrency } = useMoney();
   const router = useRouter();
   const leaveMutation = useLeaveGroup();
   const [confirmLeave, setConfirmLeave] = useState(false);
@@ -651,6 +653,7 @@ export function GroupMembersPanel({
             ? leaveGroupError(
                 leaveMutation.error.response?.status,
                 leaveMutation.error.response?.data,
+                formatCurrency,
               )
             : leaveGroupError()}
         </p>

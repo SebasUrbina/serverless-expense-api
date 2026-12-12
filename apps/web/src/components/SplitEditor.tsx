@@ -5,7 +5,7 @@ import {
   splitAmounts,
   type SplitPercentages,
 } from '@/lib/splitPlan';
-import { formatCurrency } from '@/lib/utils';
+import { useMoney } from '@/hooks/useMoney';
 
 type Member = { user_id: string; nickname?: string };
 
@@ -25,6 +25,7 @@ export function SplitEditor({
   percentages: SplitPercentages;
   onChange: (next: SplitPercentages) => void;
 }) {
+  const { formatCurrency } = useMoney();
   const is2Members = members.length === 2;
   const firstPct = percentages[members[0]?.user_id ?? ''] || 0;
   const total = members.reduce((s, m) => s + (percentages[m.user_id] ?? 0), 0);

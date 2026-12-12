@@ -12,7 +12,7 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { MovementsTabs } from '@/components/MovementsTabs';
 import { LoadingState } from '@/components/ui/LoadingSpinner';
 import { Card, CardHeader, CardNotice } from '@/components/ui/Card';
-import { formatCurrency } from '@/lib/utils';
+import { useMoney } from '@/hooks/useMoney';
 
 const frequencyLabel: Record<RecurringRule['frequency'], string> = {
   daily: 'Diario',
@@ -35,6 +35,7 @@ const monthlyTotal = (rules: RecurringRule[], type: RecurringRule['type']) =>
     .reduce((sum, r) => sum + r.amount * (perMonth[r.frequency] ?? 1), 0);
 
 export default function RecurringPage() {
+  const { formatCurrency } = useMoney();
   const { openModal } = useRecurringModal();
   const queryClient = useQueryClient();
 
@@ -204,6 +205,7 @@ function RuleRow({
   onEdit: () => void;
   onToggle: () => void;
 }) {
+  const { formatCurrency } = useMoney();
   const income = rule.type === 'income';
   const active = rule.is_active === 1;
   const color =

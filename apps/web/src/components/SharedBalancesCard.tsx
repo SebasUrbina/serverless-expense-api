@@ -6,7 +6,7 @@ import { format, parseISO } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { useGroupBalances } from '@/hooks/useGroupBalances';
 import { useAuth } from '@/lib/AuthProvider';
-import { formatCurrency } from '@/lib/utils';
+import { useMoney } from '@/hooks/useMoney';
 import { useState } from 'react';
 import { SettlementModal } from './SettlementModal';
 import type { GroupBalance, SettlementPair } from '@/types/api';
@@ -89,6 +89,7 @@ function GroupBalanceBlock({
   userId?: string;
   onSettle: (pairs: SettlementPair[]) => void;
 }) {
+  const { formatCurrency } = useMoney();
   const { members, pairs } = group;
   const myNet = Math.round(members.find((m) => m.user_id === userId)?.net ?? 0);
   const myPairs = pairs.filter(

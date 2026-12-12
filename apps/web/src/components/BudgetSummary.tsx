@@ -6,7 +6,7 @@ import { Pencil, ChevronDown, ArrowRight, Check, X } from 'lucide-react';
 import { format, parseISO } from 'date-fns';
 import { es } from 'date-fns/locale';
 import Link from 'next/link';
-import { formatMoney as money } from '@/lib/utils';
+import { useMoney, usePrivateInput } from '@/hooks/useMoney';
 import { useBudget } from '@/hooks/useBudget';
 import { useAvailability } from '@/hooks/useAvailability';
 import { useDeletedTotals } from '@/store/usePendingDeletes';
@@ -25,6 +25,7 @@ function BudgetBar({
   spent: number;
   committed: number;
 }) {
+  const { formatMoney: money } = useMoney();
   const used = spent + committed;
   const scale = Math.max(budget, used);
   const level =
@@ -77,6 +78,7 @@ function withoutDeleted(
 
 /** Budget progress shown inside the monthly summary card. */
 export function HeroBudget({ month }: { month: string }) {
+  const { formatMoney: money } = useMoney();
   const {
     data: serverData,
     isPending,
@@ -205,6 +207,7 @@ function BudgetEditForm({
   budget: number | null;
   onClose: () => void;
 }) {
+  const privacy = usePrivateInput();
   const { saveBudget } = useBudget(month);
   const [draft, setDraft] = useState(
     budget === null ? '' : formatAmountInput(String(budget)),
@@ -257,9 +260,10 @@ function BudgetEditForm({
         </label>
         <input
           id="monthly-budget"
-          autoFocus
+          autoFocus={!privacy.hidden}
           inputMode="numeric"
-          value={draft}
+          {...privacy.events}
+          value={privacy.masked && draft ? '••••' : draft}
           onChange={(e) => {
             setDraft(formatAmountInput(e.target.value));
             setSaveError('');
@@ -302,6 +306,7 @@ function BudgetEditForm({
 
 /** Compact, expandable list of the month's upcoming payments. */
 export function UpcomingPayments({ month }: { month: string }) {
+  const { formatMoney: money } = useMoney();
   const { data } = useAvailability(month);
   const [showAll, setShowAll] = useState(false);
 

@@ -9,7 +9,7 @@ import { ChevronLeft, Pencil, Plus } from 'lucide-react';
 import { useGroups, useUpdateGroup } from '@/hooks/usePreferences';
 import { useGroupBalances } from '@/hooks/useGroupBalances';
 import { useAuth } from '@/lib/AuthProvider';
-import { formatCurrency } from '@/lib/utils';
+import { useMoney } from '@/hooks/useMoney';
 import { useTransactionModal } from '@/store/useTransactionModal';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { LoadingState } from '@/components/ui/LoadingSpinner';
@@ -31,8 +31,6 @@ import {
   GroupMembersPanel,
 } from '@/components/GroupPanels';
 import type { GroupBalance, SettlementPair, SharedGroup } from '@/types/api';
-
-const money = (n: number) => `$${formatCurrency(Math.round(Math.abs(n)))}`;
 
 const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/;
 
@@ -60,6 +58,7 @@ export default function GroupsPage() {
 }
 
 function GroupsContent() {
+  const { absoluteMoney: money } = useMoney();
   const params = useSearchParams();
   const router = useRouter();
   const idParam = Number(params.get('id'));
@@ -210,6 +209,7 @@ function GroupListRow({
   count?: number;
   active: boolean;
 }) {
+  const { absoluteMoney: money } = useMoney();
   const rounded = Math.round(net);
   return (
     <Link
@@ -380,6 +380,7 @@ function BalanceHero({
   userId?: string;
   onSettle: () => void;
 }) {
+  const { absoluteMoney: money } = useMoney();
   const net = Math.round(
     balance?.members.find((m) => m.user_id === userId)?.net ?? 0,
   );

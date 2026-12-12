@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { X, Loader2 } from 'lucide-react';
-import { formatCurrency } from '@/lib/utils';
+import { useMoney, usePrivateInput } from '@/hooks/useMoney';
 import { useCreateSettlement } from '@/hooks/useGroupBalances';
 import { BaseModal } from './ui/BaseModal';
 import { formatAmountInput, parseAmountInput } from './TransactionFields';
@@ -25,6 +25,8 @@ export function SettlementModal({
   pairs: SettlementPair[];
   userId?: string;
 }) {
+  const privacy = usePrivateInput();
+  const { formatCurrency } = useMoney();
   const [selected, setSelected] = useState(0);
   const pair = pairs[selected] ?? pairs[0];
   const [amount, setAmount] = useState(
@@ -122,7 +124,8 @@ export function SettlementModal({
             <input
               id="settlement-amount"
               inputMode="numeric"
-              value={amount}
+              {...privacy.events}
+              value={privacy.masked && amount ? '••••' : amount}
               onChange={(e) => setAmount(formatAmountInput(e.target.value))}
               className="text-primary min-w-0 flex-1 bg-transparent text-lg font-semibold tabular-nums focus:outline-none"
             />

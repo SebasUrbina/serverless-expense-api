@@ -1,5 +1,6 @@
 'use client';
 
+import { usePrivateInput } from '@/hooks/useMoney';
 import type { RefObject } from 'react';
 import { X } from 'lucide-react';
 import { useCategoryColors } from '@/hooks/useCategoryColors';
@@ -152,6 +153,7 @@ export function AmountInput({
   autoFocus?: boolean;
   inputRef?: RefObject<HTMLInputElement | null>;
 }) {
+  const privacy = usePrivateInput();
   const color =
     type === 'expense' ? 'var(--color-expense)' : 'var(--color-income)';
   return (
@@ -168,11 +170,15 @@ export function AmountInput({
         ref={inputRef}
         type="text"
         inputMode="numeric"
-        autoFocus={autoFocus}
-        value={value}
+        autoFocus={autoFocus && (!privacy.hidden || !value)}
+        {...privacy.events}
+        value={privacy.masked && value ? '••••' : value}
         onChange={(e) => onChange(formatAmountInput(e.target.value))}
         className="placeholder:text-muted min-w-[2ch] bg-transparent p-0 text-center text-5xl font-extrabold tracking-tight tabular-nums focus:outline-none"
-        style={{ width: `${Math.max(value.length, 1) + 0.5}ch`, color }}
+        style={{
+          width: `${privacy.masked && value ? 4 : Math.max(value.length, 1) + 0.5}ch`,
+          color,
+        }}
         placeholder="0"
       />
     </label>
