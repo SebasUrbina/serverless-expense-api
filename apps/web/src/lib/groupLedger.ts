@@ -37,7 +37,11 @@ export function ledgerEffect(
  * Why the API refused to let the viewer leave a group. A 409 carries `net`
  * when they still owe or are owed; otherwise they have upcoming shared movements.
  */
-export function leaveGroupError(status?: number, body?: unknown): string {
+export function leaveGroupError(
+  status?: number,
+  body?: unknown,
+  currency = formatCurrency,
+): string {
   if (status !== 409)
     return 'No pudimos sacarte del grupo. Intenta nuevamente.';
   const net = (body as { net?: unknown } | undefined)?.net;
@@ -45,7 +49,7 @@ export function leaveGroupError(status?: number, body?: unknown): string {
     return 'Tienes gastos compartidos con fecha futura en este grupo (por ejemplo, cuotas). Podrás salir cuando ya hayan pasado.';
   const rounded = Math.round(net);
   if (rounded === 0) return 'Para salir, primero tienes que quedar al día.';
-  const money = `$${formatCurrency(Math.abs(rounded))}`;
+  const money = `$${currency(Math.abs(rounded))}`;
   return `Para salir, primero tienes que quedar al día: ${rounded > 0 ? `te deben ${money}` : `debes ${money}`}.`;
 }
 

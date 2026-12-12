@@ -4,7 +4,7 @@ import { useId, useState } from 'react';
 import { format, isValid, parseISO, subMonths } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { ChevronDown } from 'lucide-react';
-import { formatCurrency } from '@/lib/utils';
+import { useMoney } from '@/hooks/useMoney';
 import { distinctCategoryColors, OTHERS_COLOR } from '@/lib/categoryColors';
 import { useCategoryColors } from '@/hooks/useCategoryColors';
 import { useCategoryDetail } from '@/store/useCategoryDetail';
@@ -27,6 +27,7 @@ type Row = {
 };
 
 function Delta({ amount, previous }: { amount: number; previous?: number }) {
+  const { formatCurrency } = useMoney();
   if (previous === undefined) return null;
   if (previous === 0) return <>Nueva este mes</>;
   const delta = amount - previous;
@@ -51,6 +52,7 @@ export function CategoryBreakdownCard({
   month: string;
   onAdd: () => void;
 }) {
+  const { formatCurrency } = useMoney();
   const [active, setActive] = useState<number | null>(null);
   const [showOthers, setShowOthers] = useState(false);
   const othersId = useId();
@@ -267,6 +269,7 @@ function RowContent({
   rank?: React.ReactNode;
   nested?: boolean;
 }) {
+  const { formatCurrency } = useMoney();
   return (
     <>
       <span className="text-muted flex text-xs tabular-nums">

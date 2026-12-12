@@ -1,4 +1,5 @@
 'use client';
+import { usePrivacy } from '@/hooks/useMoney';
 
 type Props = {
   amount: string;
@@ -6,6 +7,7 @@ type Props = {
 };
 
 export function TransactionSuccessOverlay({ amount, type }: Props) {
+  const { hidden } = usePrivacy();
   const isExpense = type === 'expense';
   const ringColor = isExpense ? '#ef4444' : '#2d9e6b';
   const textColor = isExpense ? 'text-expense' : 'text-income';
@@ -67,7 +69,7 @@ export function TransactionSuccessOverlay({ amount, type }: Props) {
         </div>
         {/* Amount */}
         <p className={`text-4xl font-extrabold ${textColor} animate-tx-amount`}>
-          ${amount}
+          ${hidden ? '••••' : amount}
         </p>
         {/* Label */}
         <p className="text-secondary animate-tx-label mt-2 text-base font-semibold">

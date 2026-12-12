@@ -11,12 +11,13 @@ import {
   type DeletedTransaction,
   type UpdateTransactionVariables,
 } from '@/lib/offlineMutations';
-import { formatCurrency } from '@/lib/utils';
+import { useMoney } from '@/hooks/useMoney';
 
 const subscribe = (callback: () => void) => onlineManager.subscribe(callback);
 
 /** Shows when the app is offline and which changes are waiting to sync. */
 export function SyncStatusBanner() {
+  const { formatCurrency } = useMoney();
   const online = useSyncExternalStore(
     subscribe,
     () => onlineManager.isOnline(),
@@ -32,7 +33,7 @@ export function SyncStatusBanner() {
       const key = mutation.options.mutationKey?.[1];
       if (key === CREATE_TRANSACTION_KEY[1]) {
         const tx = mutation.state.variables as CreateTransactionVariables;
-        return `${tx.title} (${tx.type === 'income' ? '+' : '−'}$${formatCurrency(tx.amount)})`;
+        return tx;
       }
       if (key === UPDATE_TRANSACTION_KEY[1]) {
         const { payload } = mutation.state
@@ -45,7 +46,13 @@ export function SyncStatusBanner() {
       }
       return null;
     },
-  }).filter((label): label is string => !!label);
+  })
+    .filter((item) => item !== null)
+    .map((item) =>
+      typeof item === 'string'
+        ? item
+        : `${item.title} (${item.type === 'income' ? '+' : '−'}$${formatCurrency(item.amount)})`,
+    );
 
   if (online && queued.length === 0) return null;
 

@@ -14,7 +14,7 @@ import {
   XAxis,
 } from 'recharts';
 import api from '@/lib/api';
-import { formatMoney } from '@/lib/utils';
+import { useMoney } from '@/hooks/useMoney';
 import { useCategoryDetail } from '@/store/useCategoryDetail';
 import { useTransactionModal } from '@/store/useTransactionModal';
 import { usePendingDeleteIds } from '@/store/usePendingDeletes';
@@ -47,6 +47,7 @@ function CategoryDetail({
   month: string;
   onClose: () => void;
 }) {
+  const { formatMoney } = useMoney();
   const { openModal } = useTransactionModal();
   const hidden = usePendingDeleteIds();
   const { data: categoriesData } = useCategories();

@@ -1,7 +1,7 @@
 import { format, parseISO } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
-import { formatCurrency } from '@/lib/utils';
+import { useMoney } from '@/hooks/useMoney';
 import { useCategoryColors } from '@/hooks/useCategoryColors';
 import type { Transaction } from '@/types/api';
 import { InstallmentBadge, TransactionTitle } from './TransactionTitle';
@@ -21,6 +21,7 @@ export function TransactionRow({
   /** Omitted for rows the user can't edit (e.g. shared by someone else). */
   onSelect?: (tx: Transaction) => void;
 }) {
+  const { formatCurrency } = useMoney();
   const income = tx.type === 'income';
   const categoryColor =
     useCategoryColors().get(tx.category_id) ?? 'var(--text-muted)';

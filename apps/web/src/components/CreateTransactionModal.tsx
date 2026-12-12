@@ -1,4 +1,6 @@
 'use client';
+import { FavoriteButton } from './Favorites';
+import { useMoney } from '@/hooks/useMoney';
 
 import { useRef, useState, type RefObject } from 'react';
 import {
@@ -246,6 +248,7 @@ export function CreateTransactionModal({
 
   const scheduleDelete = usePendingDeletes((s) => s.add);
   const openRepeat = useTransactionModal((s) => s.openRepeat);
+  const { formatCurrency } = useMoney();
 
   const handleDelete = () => {
     if (!initialData?.id || leftGroup) return;
@@ -548,11 +551,11 @@ export function CreateTransactionModal({
                       <p className="text-secondary text-xs">
                         Se crearán {installments} movimientos mensuales:{' '}
                         <b className="text-primary font-semibold">
-                          ${firstAmt.toLocaleString('es-CL')}
+                          ${formatCurrency(firstAmt)}
                         </b>{' '}
                         la primera cuota y{' '}
                         <b className="text-primary font-semibold">
-                          ${baseAmt.toLocaleString('es-CL')}
+                          ${formatCurrency(baseAmt)}
                         </b>{' '}
                         las siguientes.
                       </p>
@@ -629,6 +632,12 @@ export function CreateTransactionModal({
           </p>
         )}
 
+        {initialData && (
+          <FavoriteButton
+            transaction={{ ...initialData, splits: storedSplits }}
+            disabled={loading || leftGroup || (editingShared && !storedSplits)}
+          />
+        )}
         <SubmitButton
           loading={loading}
           disabled={leftGroup}

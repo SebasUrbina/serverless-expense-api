@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useState } from 'react';
-import { formatCurrency } from '@/lib/utils';
+import { useMoney } from '@/hooks/useMoney';
 import { useCategoryColors } from '@/hooks/useCategoryColors';
 import {
   useTitleSuggestions,
@@ -31,6 +31,7 @@ export function TitleField({
   placeholder: string;
   hint?: React.ReactNode;
 }) {
+  const { formatCurrency } = useMoney();
   const listId = useId();
   const [focused, setFocused] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
